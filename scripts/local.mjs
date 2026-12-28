@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 // It adds about 125 characters below the state folder, so deep checkouts keep their state in the temp folder.
 let state = resolve('.wrangler/state');
 if (process.platform === 'win32' && state.length > 130) {
-  state = join(tmpdir(), 'duoswipe-state');
+  state = join(tmpdir(), 'spikesetters-state');
   console.log(`This folder path is too long for D1 on Windows. Local data is stored in ${state}.`);
 }
 
@@ -30,8 +30,8 @@ if (process.argv[2] === 'setup') {
     console.error('The local database is in use. Stop the dev server, then run setup again.');
     process.exit(1);
   }
-  wrangler('d1 migrations apply duoswipe --local');
-  wrangler('d1 execute duoswipe --local --file seed/dev.sql');
+  wrangler('d1 migrations apply DB --local');
+  wrangler('d1 execute DB --local --file seed/dev.sql');
 } else {
   wrangler('pages dev --port 8788');
 }

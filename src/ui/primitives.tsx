@@ -138,6 +138,9 @@ export const EmptyState = ({ title, children, action }: { title: string; childre
   </div>
 );
 
+/** Decorative: the name always stands beside it. */
+export const Logo = () => <img class="logo" src="/logo.svg" alt="" />;
+
 /** Native modal dialog. The browser traps focus and closes on Escape. */
 export function Dialog({ title, onClose, children, actions }: {
   title: string;

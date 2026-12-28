@@ -4,8 +4,8 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const state = mkdtempSync(join(tmpdir(), 'duoswipe-'));
+const state = mkdtempSync(join(tmpdir(), 'spikesetters-'));
 const d1 = (args) => execSync(`npx wrangler d1 ${args} --local --persist-to "${state}"`, { stdio: 'ignore' });
-d1('migrations apply duoswipe');
-d1('execute duoswipe --file seed/dev.sql');
+d1('migrations apply DB');
+d1('execute DB --file seed/dev.sql');
 spawn(`npx wrangler pages dev --port 8799 --persist-to "${state}" --binding BATTLE_PASS_MODE=stub --binding EMAIL_MODE=stub`, { shell: true, stdio: 'inherit' });

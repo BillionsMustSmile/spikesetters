@@ -1,1 +1,1 @@
-{ "version": "0.0.1", "configurations": [{ "name": "duoswipe", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 8788 }] }
+{ "version": "0.0.1", "configurations": [{ "name": "spikesetters", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 8788 }] }

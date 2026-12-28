@@ -79,7 +79,7 @@ describe('Cloudflare Email Service', () => {
 
 test('the stub never works on a public host', async () => {
   const app = await startApp();
-  const response = await app.mf.dispatchFetch('https://duoswipe.pages.dev/api/sign-in-link', { method: 'POST', body: '{"email":"a@example.com"}' });
+  const response = await app.mf.dispatchFetch('https://spikesetters.pages.dev/api/sign-in-link', { method: 'POST', body: '{"email":"a@example.com"}' });
   expect(response.status).toBe(503);
   expect(JSON.stringify(await response.json())).not.toContain('sign-in#');
   await app.stop();

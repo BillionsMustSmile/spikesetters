@@ -367,6 +367,8 @@ select.control option { color: var(--color-text-primary); background: var(--colo
 /* Profile and welcome */
 
 .signed-email { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--spacing-2); margin-bottom: var(--spacing-3); }
+.logo { width: 1.5em; height: 1.5em; flex: none; }
+.welcome h1 { display: flex; align-items: center; gap: var(--spacing-2); }
 .welcome { display: grid; gap: var(--spacing-1); padding-top: var(--spacing-4); }
 .sign-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-2); align-items: end; }
 .sign-in .notice { grid-column: 1 / -1; }

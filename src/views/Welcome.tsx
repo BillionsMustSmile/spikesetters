@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { ApiErrorBody, Me } from '../../shared/api';
 import { api, RequestError, toErrorBody } from '../api';
 import { navigate } from '../router';
-import { Button, ErrorNotice, Notice, Panel, TextField } from '../ui/primitives';
+import { Button, ErrorNotice, Logo, Notice, Panel, TextField } from '../ui/primitives';
 import { EMPTY_DRAFT, ProfileForm } from '../ui/ProfileForm';
 
 /** Proof of a confirmed email address, kept for this tab so that a reload does not lose it. */
@@ -32,7 +32,7 @@ export function WelcomeView({ onSignedIn }: { onSignedIn: (me: Me) => void }) {
   return (
     <>
       <header class="welcome">
-        <h1 class="rux-heading-2">DuoSwipe</h1>
+        <h1 class="rux-heading-2"><Logo />SpikeSetters</h1>
         <p class="rux-body-1 secondary">Swipe on Valorant players to find a duo or a date.</p>
       </header>
       {signUp ? (
@@ -45,7 +45,7 @@ export function WelcomeView({ onSignedIn }: { onSignedIn: (me: Me) => void }) {
       ) : (
         <EmailForm expired={expired} />
       )}
-      <p class="legal rux-body-3 secondary">Riot Games does not endorse or sponsor DuoSwipe.</p>
+      <p class="legal rux-body-3 secondary">Riot Games does not endorse or sponsor SpikeSetters.</p>
     </>
   );
 }
@@ -180,7 +180,7 @@ export function OpenLinkView({ token, currentEmail, onSignedIn, onNewAddress }: 
 
   return (
     <>
-      <header class="welcome"><h1 class="rux-heading-2">DuoSwipe</h1></header>
+      <header class="welcome"><h1 class="rux-heading-2"><Logo />SpikeSetters</h1></header>
       <Panel title="Sign in">
         <div class="stack">
           {error && <ErrorNotice error={error} />}

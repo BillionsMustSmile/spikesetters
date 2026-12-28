@@ -1,4 +1,6 @@
-# DuoSwipe
+<img src="public/favicon.svg" width="72" alt="">
+
+# SpikeSetters
 
 Swipe on Valorant players to find a duo or a date. It runs on Cloudflare Pages, Pages Functions and D1.
 
@@ -34,7 +36,7 @@ npm run test:browser   # Chromium and WebKit, at desktop, 390px and 320px
 1. Run `npx wrangler login`.
 2. Run `npx wrangler d1 create duoswipe`. Copy the printed `database_id` into `wrangler.toml`.
 3. Run `npm run db:migrate`.
-4. Run `npx wrangler pages project create duoswipe --production-branch main`.
+4. Run `npx wrangler pages project create spikesetters --production-branch main`.
 5. Run `npm run deploy`. Without a Git repository, add the branch: `npm run deploy -- --branch main`.
 6. Set up email. Nobody can sign in without it.
    1. In the Cloudflare dashboard, open Compute > Email Service > Email Sending and add your domain. Sending to any address needs the Workers Paid plan. The Free plan sends only to addresses you verified.

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { ApiErrorBody, DeckProfile, Match, Me, SwipeResult } from '../shared/api';
 import { api, RequestError, toErrorBody, type Direction, type Filters } from './api';
 import { navigate, PATHS, useRoute, type Path } from './router';
-import { Button, CopyButton, Dialog, ErrorNotice, Link, StatusSymbol } from './ui/primitives';
+import { Button, CopyButton, Dialog, ErrorNotice, Link, Logo, StatusSymbol } from './ui/primitives';
 import { useDeck } from './ui/useDeck';
 import { BattlePassView, type CheckoutState } from './views/BattlePass';
 import { MatchesView } from './views/Matches';
@@ -227,7 +227,7 @@ export function App() {
   return (
     <>
       <header class="app-header">
-        <span class="brand rux-heading-6">DuoSwipe</span>
+        <span class="brand rux-heading-6"><Logo />SpikeSetters</span>
         <nav class="tabs" aria-label="Main">
           {(Object.keys(PATHS) as Path[]).map((to) => (
             <Link key={to} to={to} class="tab rux-control-body-1" aria-current={path === to ? 'page' : undefined}>

@@ -21,11 +21,11 @@ export async function sendSignInEmail(env: Env, to: string, link: string): Promi
     method: 'POST',
     headers: { Authorization: `Bearer ${env.EMAIL_API_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: { address: env.EMAIL_FROM, name: 'DuoSwipe' },
+      from: { address: env.EMAIL_FROM, name: 'SpikeSetters' },
       to,
-      subject: 'Sign in to DuoSwipe',
-      text: `Open this link to sign in to DuoSwipe:\n\n${link}\n\nThe link works once and expires in 1 hour. Ignore this email if you did not ask for it.\n`,
-      html: `<p>Open this link to sign in to DuoSwipe:</p><p><a href="${link}">Sign in to DuoSwipe</a></p><p>The link works once and expires in 1 hour. Ignore this email if you did not ask for it.</p>`,
+      subject: 'Sign in to SpikeSetters',
+      text: `Open this link to sign in to SpikeSetters:\n\n${link}\n\nThe link works once and expires in 1 hour. Ignore this email if you did not ask for it.\n`,
+      html: `<p>Open this link to sign in to SpikeSetters:</p><p><a href="${link}">Sign in to SpikeSetters</a></p><p>The link works once and expires in 1 hour. Ignore this email if you did not ask for it.</p>`,
     }),
   }).catch(() => null);
   const result = (await response?.json().catch(() => null)) as {

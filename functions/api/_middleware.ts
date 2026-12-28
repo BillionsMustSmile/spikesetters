@@ -13,7 +13,7 @@ export const onRequest: Handler = async (context) => {
     if (url.pathname !== '/api/battle-pass/webhook') {
       const origin = request.headers.get('Origin');
       if (request.method !== 'GET' && request.method !== 'HEAD' && origin && origin !== url.origin) {
-        throw new ApiError(403, 'The request came from another site.', 'Open DuoSwipe directly, then try again.');
+        throw new ApiError(403, 'The request came from another site.', 'Open SpikeSetters directly, then try again.');
       }
       const token = readSessionToken(request);
       if (token) data.user = await findSessionUser(env.DB, await sha256(token));

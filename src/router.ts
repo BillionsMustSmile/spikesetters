@@ -42,7 +42,7 @@ export function useRoute(): Route {
     };
   }, []);
   useEffect(() => {
-    document.title = `${PATHS[path]} | DuoSwipe`;
+    document.title = `${PATHS[path]} | SpikeSetters`;
     scrollTo(0, 0);
   }, [path]);
   return route;
