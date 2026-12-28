@@ -1,0 +1,19 @@
+name = "duoswipe"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Replace database_id with the id printed by: npx wrangler d1 create duoswipe
+[[d1_databases]]
+binding = "DB"
+database_name = "duoswipe"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Secrets are not stored here. Set them with: npx wrangler pages secret put <NAME>
+#   EMAIL_API_TOKEN         Cloudflare API token with the permission "Email Sending Write"
+#   EMAIL_ACCOUNT_ID        Cloudflare account id
+#   EMAIL_FROM              sender, for example signin@your-domain.com
+#   STRIPE_SECRET_KEY       Stripe API key
+#   STRIPE_WEBHOOK_SECRET   signing secret of the /api/battle-pass/webhook endpoint
+#   STRIPE_PRICE_ID         optional, a $5/month recurring price
+# Local development reads .dev.vars instead (see .dev.vars.example).

@@ -1,0 +1,11 @@
+# Copied to .dev.vars by `npm run setup`. Used only by `wrangler pages dev`.
+
+# "stub" activates the Battle Pass at once and takes no payment. Never set it in production.
+BATTLE_PASS_MODE=stub
+
+# "stub" shows the sign-in link in the browser and sends no email. It works only on localhost.
+EMAIL_MODE=stub
+
+# Set these to use Stripe test mode instead of the stub.
+# STRIPE_SECRET_KEY=
+# STRIPE_WEBHOOK_SECRET=
