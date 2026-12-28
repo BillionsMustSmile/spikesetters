@@ -84,3 +84,24 @@ test('the stub never works on a public host', async () => {
   expect(JSON.stringify(await response.json())).not.toContain('sign-in#');
   await app.stop();
 });
+
+test('Brevo sends the link when its key is set', async () => {
+  const sent: { url: string; key: string | null; body: any }[] = [];
+  let status = 201;
+  const app = await startApp({ BREVO_API_KEY: 'key', EMAIL_FROM: 'me@example.com' }, async (request) => {
+    sent.push({ url: request.url, key: request.headers.get('api-key'), body: await request.json() });
+    return Response.json(status === 201 ? { messageId: '<1>' } : { code: 'unauthorized', message: 'no' }, { status });
+  });
+  const reply = await app.call('POST', '/api/sign-in-link', { email: 'new@example.com' });
+  expect(reply.body).toEqual({ sent: true, test_link: null });
+  expect(sent[0]).toMatchObject({
+    url: 'https://api.brevo.com/v3/smtp/email', key: 'key',
+    body: { sender: { email: 'me@example.com' }, to: [{ email: 'new@example.com' }] },
+  });
+  expect(sent[0].body).not.toHaveProperty('textContent');
+  const token = /sign-in#([0-9a-f]{64})"/.exec(sent[0].body.htmlContent)![1];
+  expect((await app.call('POST', '/api/session', { token })).body).toMatchObject({ me: null, email: 'new@example.com' });
+  status = 401;
+  expect((await app.call('POST', '/api/sign-in-link', { email: 'other@example.com' })).status).toBe(502);
+  await app.stop();
+});

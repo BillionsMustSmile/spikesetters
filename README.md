@@ -38,10 +38,16 @@ npm run test:browser   # Chromium and WebKit, at desktop, 390px and 320px
 3. Run `npm run db:migrate`.
 4. Run `npx wrangler pages project create spikesetters --production-branch main`.
 5. Run `npm run deploy`. Without a Git repository, add the branch: `npm run deploy -- --branch main`.
-6. Set up email. Nobody can sign in without it.
-   1. In the Cloudflare dashboard, open Compute > Email Service > Email Sending and add your domain. Sending to any address needs the Workers Paid plan. The Free plan sends only to addresses you verified.
-   2. Create an API token with the permission "Email Sending Write".
-   3. Run `npx wrangler pages secret put` for each of `EMAIL_API_TOKEN`, `EMAIL_ACCOUNT_ID` and `EMAIL_FROM`. `EMAIL_FROM` is the sender, for example `signin@your-domain.com`.
+6. Set up email. Nobody can sign in without it. Use one of these services:
+   - **Brevo** works without a domain.
+     1. In Brevo, add and confirm the address you send from. Create an API key.
+     2. In Brevo, open Security > Authorized IPs and turn off "Block unknown IP addresses" for the API. Cloudflare sends from many changing addresses.
+     3. Run `npx wrangler pages secret put` for `BREVO_API_KEY` and for `EMAIL_FROM`, which is the address you confirmed.
+     4. Brevo replaces a free address such as Gmail with one of its own, and more of those emails land in spam. Your own domain, authenticated in Brevo, avoids both.
+   - **Cloudflare Email Service** needs your own domain.
+     1. In the Cloudflare dashboard, open Compute > Email Service > Email Sending and add your domain. Sending to any address needs the Workers Paid plan.
+     2. Create an API token with the permission "Email Sending Write".
+     3. Run `npx wrangler pages secret put` for `EMAIL_API_TOKEN`, `EMAIL_ACCOUNT_ID` and `EMAIL_FROM`, for example `signin@your-domain.com`.
 7. Set up Stripe:
    1. Run `npx wrangler pages secret put STRIPE_SECRET_KEY`.
    2. In Stripe, add a webhook endpoint for `https://<your domain>/api/battle-pass/webhook`. Send it `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `invoice.paid`.

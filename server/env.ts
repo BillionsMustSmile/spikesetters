@@ -7,6 +7,7 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PRICE_ID?: string;
   BATTLE_PASS_MODE?: string;
+  BREVO_API_KEY?: string;
   EMAIL_ACCOUNT_ID?: string;
   EMAIL_API_TOKEN?: string;
   EMAIL_FROM?: string;

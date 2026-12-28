@@ -47,9 +47,9 @@ export const onRequestPost: Handler = async ({ request, env }) => {
   const url = new URL(request.url);
   if (!isLocal(url.hostname)) url.protocol = 'https:';
   const link = `${url.origin}/sign-in#${token}`;
-  if (mode === 'cloudflare') {
+  if (mode !== 'stub') {
     try {
-      await sendSignInEmail(env, email, link);
+      await sendSignInEmail(env, mode, email, link);
     } catch (error) {
       // The row stays, so repeated failures still reach a limit. After a fault of the service, a retry may start at once.
       const column = error instanceof ApiError && error.status === 422 ? 'used_at' : 'failed_at';
@@ -57,6 +57,6 @@ export const onRequestPost: Handler = async ({ request, env }) => {
       throw error;
     }
   }
-  const result: SignInLinkResult = { sent: mode === 'cloudflare', test_link: mode === 'stub' ? link : null };
+  const result: SignInLinkResult = { sent: mode !== 'stub', test_link: mode === 'stub' ? link : null };
   return json(result);
 };

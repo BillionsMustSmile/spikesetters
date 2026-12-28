@@ -15,7 +15,7 @@ A Tinder-style web app for Valorant players who want a duo or a date. Players sw
 ## Status
 
 - The live D1 database exists, its ID is in `wrangler.toml`, and all three migrations are applied. It has no players.
-- The Pages project is not set up yet, so nothing is deployed.
+- The site is live at https://spikesetters.pages.dev. Each push to `main` deploys it.
 - Email and Stripe are not configured. Both have only been tested against fakes.
 - Nothing has been tested on real Safari or a real iPhone. The browser tests use Playwright's Chromium and WebKit.
 
@@ -26,7 +26,7 @@ A Tinder-style web app for Valorant players who want a duo or a date. Players sw
 | Front end | Preact, TypeScript, Vite, plain CSS with Astro UXDS tokens |
 | API | Cloudflare Pages Functions |
 | Database | Cloudflare D1 |
-| Email | Cloudflare Email Service, through its REST API |
+| Email | Brevo or Cloudflare Email Service, whichever has its secrets set. Brevo wins if both do |
 | Payments | Stripe Checkout, called with `fetch` and no SDK |
 | Tests | Vitest with Miniflare for the API, Playwright for the browser |
 
@@ -78,12 +78,11 @@ Aura scores a pair from 0 to 100: region 35, rank 30, role 20, agents 10, peak r
 
 ## Left to do before launch
 
-1. Create the Pages project from the GitHub repository.
-2. Set up Cloudflare Email Service. Nobody can sign in on the live site without it.
-3. Add the Stripe keys and the webhook.
-4. Test real email, a Stripe test payment and a real iPhone.
-5. Add reporting, blocking and image moderation. The app has none of them.
-6. Replace the 18+ checkbox with a real age check.
-7. Verify Riot IDs through Riot Sign On. Riot must approve the app first.
-8. Let users delete their account.
-9. Consider a CAPTCHA on the sign-in form. Only rate limits protect it now.
+1. Set the email secrets. Nobody can sign in on the live site without them.
+2. Add the Stripe keys and the webhook.
+3. Test real email, a Stripe test payment and a real iPhone.
+4. Add reporting, blocking and image moderation. The app has none of them.
+5. Replace the 18+ checkbox with a real age check.
+6. Verify Riot IDs through Riot Sign On. Riot must approve the app first.
+7. Let users delete their account.
+8. Consider a CAPTCHA on the sign-in form. Only rate limits protect it now.

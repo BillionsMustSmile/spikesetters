@@ -10,9 +10,10 @@ database_id = "47f18f98-8e62-4ef5-a41b-7cd9e938ecb4"
 migrations_dir = "migrations"
 
 # Secrets are not stored here. Set them with: npx wrangler pages secret put <NAME>
-#   EMAIL_API_TOKEN         Cloudflare API token with the permission "Email Sending Write"
-#   EMAIL_ACCOUNT_ID        Cloudflare account id
-#   EMAIL_FROM              sender, for example signin@your-domain.com
+#   EMAIL_FROM              the address that sign-in links come from
+#   BREVO_API_KEY           to send with Brevo
+#   EMAIL_API_TOKEN         to send with Cloudflare Email Service: token with the permission "Email Sending Write"
+#   EMAIL_ACCOUNT_ID        to send with Cloudflare Email Service: account id
 #   STRIPE_SECRET_KEY       Stripe API key
 #   STRIPE_WEBHOOK_SECRET   signing secret of the /api/battle-pass/webhook endpoint
 #   STRIPE_PRICE_ID         optional, a $5/month recurring price
