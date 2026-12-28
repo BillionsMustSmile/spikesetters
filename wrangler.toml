@@ -2,11 +2,11 @@ name = "duoswipe"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
 
-# Replace database_id with the id printed by: npx wrangler d1 create duoswipe
+# The live database. In your own Cloudflare account, use the id printed by: npx wrangler d1 create duoswipe
 [[d1_databases]]
 binding = "DB"
 database_name = "duoswipe"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "47f18f98-8e62-4ef5-a41b-7cd9e938ecb4"
 migrations_dir = "migrations"
 
 # Secrets are not stored here. Set them with: npx wrangler pages secret put <NAME>
